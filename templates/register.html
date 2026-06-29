@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}DevLens | Register{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-left">
+        <div class="auth-brand">
+            <h1>&lt;/&gt; DevLens</h1>
+            <p>Join thousands of developers writing better code with AI</p>
+        </div>
+        <div class="auth-features">
+            <div class="auth-feature">
+                <span>✅</span>
+                <div>
+                    <h4>Free Forever</h4>
+                    <p>No credit card required</p>
+                </div>
+            </div>
+            <div class="auth-feature">
+                <span>⚡</span>
+                <div>
+                    <h4>Instant Reviews</h4>
+                    <p>Get AI feedback in seconds</p>
+                </div>
+            </div>
+            <div class="auth-feature">
+                <span>📜</span>
+                <div>
+                    <h4>Review History</h4>
+                    <p>Access all past reviews anytime</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="auth-right">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2>Create Account ✨</h2>
+                <p>Start reviewing code with AI for free</p>
+            </div>
+            {% if error %}
+            <div class="auth-error">{{ error }}</div>
+            {% endif %}
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="full_name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" name="username" placeholder="Choose a username" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" name="confirm_password" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="auth-btn">Create Account →</button>
+            </form>
+            <p class="auth-switch">
+                Already have an account? <a href="{% url 'login_page' %}">Login</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

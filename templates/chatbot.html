@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}DevLens | AI Chatbot{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/chatbot.css' %}">
+{% endblock %}
+{% block content %}
+<div class="chatbot-wrapper">
+
+    <aside class="dash-sidebar">
+        <p class="sidebar-title">Menu</p>
+        <a href="{% url 'home' %}" class="sidebar-link">🏠 Home</a>
+        <a href="{% url 'dashboard' %}" class="sidebar-link">🔍 Dashboard</a>
+        <a href="{% url 'history' %}" class="sidebar-link">📜 History</a>
+        <a href="{% url 'chatbot' %}" class="sidebar-link active">🤖 AI Chatbot</a>
+        <div class="sidebar-divider"></div>
+        <p class="sidebar-title">Account</p>
+        <a href="{% url 'profile' %}" class="sidebar-link">👤 Profile</a>
+        <a href="{% url 'logout' %}" class="sidebar-link logout">🚪 Logout</a>
+    </aside>
+
+    <div class="chat-main">
+        <div class="chat-header">
+            <h2>🤖 DevLens AI Chatbot</h2>
+            <p>Ask anything about programming, debugging, or coding concepts</p>
+        </div>
+
+        <div class="chat-box" id="chat-box">
+            <div class="bot-msg">
+                👋 Hi! I'm DevLens AI Chatbot. Ask me anything about programming!
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <input type="text" id="user-input" placeholder="Ask your coding question..." />
+            <button onclick="sendMessage()">Send →</button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function sendMessage() {
+    const input = document.getElementById("user-input");
+    const chatBox = document.getElementById("chat-box");
+    const message = input.value.trim();
+    if (!message) return;
+
+    chatBox.innerHTML += `<div class="user-msg">${message}</div>`;
+    input.value = "";
+    chatBox.innerHTML += `<div class="bot-msg typing">Thinking...</div>`;
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    fetch("/chatbot/api/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: message })
+    })
+    .then(res => res.json())
+    .then(data => {
+        const typing = chatBox.querySelector('.typing');
+        if (typing) typing.remove();
+        chatBox.innerHTML += `<div class="bot-msg">${data.reply}</div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    })
+    .catch(() => {
+        const typing = chatBox.querySelector('.typing');
+        if (typing) typing.remove();
+        chatBox.innerHTML += `<div class="bot-msg">Error contacting server.</div>`;
+    });
+}
+
+document.getElementById("user-input").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") sendMessage();
+});
+</script>
+{% endblock %}

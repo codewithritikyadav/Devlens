@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}DevLens | AI Code Reviewer{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-wrapper">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <p class="sidebar-title">Menu</p>
+
+        <a href="{% url 'home' %}" class="sidebar-link active">
+            <span class="sidebar-icon">🏠</span> Home
+        </a>
+        <a href="{% url 'dashboard' %}" class="sidebar-link">
+            <span class="sidebar-icon">🔍</span> Dashboard
+        </a>
+        <a href="{% url 'history' %}" class="sidebar-link">
+            <span class="sidebar-icon">📜</span> History
+        </a>
+        <a href="{% url 'chatbot' %}" class="sidebar-link">
+            <span class="sidebar-icon">🤖</span> AI Chatbot
+            <span class="sidebar-badge">New</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="sidebar-title">Account</p>
+
+        {% if user.is_authenticated %}
+        <a href="{% url 'profile' %}" class="sidebar-link">
+            <span class="sidebar-icon">👤</span> Profile
+        </a>
+        <a href="{% url 'logout' %}" class="sidebar-link">
+            <span class="sidebar-icon">🚪</span> Logout
+        </a>
+        {% else %}
+        <a href="{% url 'login_page' %}" class="sidebar-link">
+            <span class="sidebar-icon">🔑</span> Login
+        </a>
+        <a href="{% url 'register' %}" class="sidebar-link">
+            <span class="sidebar-icon">✨</span> Register
+        </a>
+        {% endif %}
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-left">
+                <div class="badge">🚀 AI Powered Code Reviews</div>
+                <h1>
+                    Write Better Code<br>
+                    with <span>AI Intelligence</span>
+                </h1>
+                <p>
+                    DevLens analyzes your code for bugs, security issues,
+                    performance bottlenecks, and best practices — instantly.
+                </p>
+                <div class="cta-buttons">
+                    <a href="{% url 'dashboard' %}" class="btn btn-primary">🔍 Analyze My Code</a>
+                    <a href="{% url 'register' %}" class="btn btn-outline">Get Started Free</a>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <h3>10+</h3>
+                        <p>Languages</p>
+                    </div>
+                    <div class="stat">
+                        <h3>100%</h3>
+                        <p>AI Powered</p>
+                    </div>
+                    <div class="stat">
+                        <h3>Free</h3>
+                        <p>To Use</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="code-card">
+                    <div class="code-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="file-name">review.py</span>
+                    </div>
+                    <pre><code class="language-python">def calculate_sum(nums):
+    total = 0
+    for n in nums:
+        total += n
+    return total
+
+# DevLens AI Review
+# Score: 92/100
+# Clean logic
+# Good naming
+# Tip: Use sum(nums)
+</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stats-bar-item">
+                <h3>10+</h3>
+                <p>Languages Supported</p>
+            </div>
+            <div class="stats-bar-item">
+                <h3>100%</h3>
+                <p>AI Powered</p>
+            </div>
+            <div class="stats-bar-item">
+                <h3>Fast</h3>
+                <p>Instant Reviews</p>
+            </div>
+            <div class="stats-bar-item">
+                <h3>Free</h3>
+                <p>No Credit Card</p>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <section class="features">
+            <div class="section-header">
+                <h2>Why Choose <span>DevLens?</span></h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🐞</div>
+                    <h3>Bug Detection</h3>
+                    <p>Instantly finds syntax errors, logical bugs, and runtime issues in your code.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Performance Tips</h3>
+                    <p>Get suggestions to make your code faster, cleaner, and more efficient.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📘</div>
+                    <h3>Line by Line Review</h3>
+                    <p>Understand exactly what your code does with detailed explanations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Chatbot</h3>
+                    <p>Ask any coding question and get instant help from our AI mentor.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Code Scoring</h3>
+                    <p>Get a quality score for your code with detailed improvement tips.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📜</div>
+                    <h3>Review History</h3>
+                    <p>Access all your past code reviews anytime, anywhere.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <h2>Ready to write better code?</h2>
+            <p>Join DevLens and get instant AI-powered code reviews for free.</p>
+            <a href="{% url 'register' %}" class="btn-white">Get Started Free →</a>
+        </section>
+
+    </div>
+</div>
+
+<!-- Chatbot Float -->
+<a href="{% url 'chatbot' %}" class="chatbot-float">🤖 AI Chat</a>
+
+{% endblock %}

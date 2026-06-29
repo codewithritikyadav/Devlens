@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}DevLens | Dashboard{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+{% block content %}
+<div class="dashboard-wrapper">
+
+    <!-- Sidebar -->
+    <aside class="dash-sidebar">
+        <p class="sidebar-title">Menu</p>
+        <a href="{% url 'home' %}" class="sidebar-link">🏠 Home</a>
+        <a href="{% url 'dashboard' %}" class="sidebar-link active">🔍 Dashboard</a>
+        <a href="{% url 'history' %}" class="sidebar-link">📜 History</a>
+        <a href="{% url 'chatbot' %}" class="sidebar-link">🤖 AI Chatbot</a>
+        <div class="sidebar-divider"></div>
+        <p class="sidebar-title">Account</p>
+        <a href="{% url 'profile' %}" class="sidebar-link">👤 Profile</a>
+        <a href="{% url 'logout' %}" class="sidebar-link logout">🚪 Logout</a>
+    </aside>
+
+    <!-- Main -->
+    <div class="dash-main">
+
+        <!-- Header -->
+        <div class="dash-header">
+            <div>
+                <h1>AI Code Reviewer</h1>
+                <p>Paste your code and get instant AI feedback</p>
+            </div>
+            <div class="dash-user">
+                <div class="user-avatar">{{ request.user.first_name|first|upper }}{{ request.user.last_name|first|upper }}</div>
+                <span>{{ request.user.first_name }}</span>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="dash-content">
+
+            <!-- Editor -->
+            <div class="editor-card">
+                <h3>📝 Paste Your Code</h3>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label>Select Language</label>
+                        <select name="language" required>
+                            <option value="">-- Select Language --</option>
+                            <option>Python</option>
+                            <option>JavaScript</option>
+                            <option>Java</option>
+                            <option>C</option>
+                            <option>C++</option>
+                            <option>HTML / CSS</option>
+                            <option>SQL</option>
+                            <option>TypeScript</option>
+                            <option>PHP</option>
+                            <option>Go</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Code</label>
+                        <textarea name="code" placeholder="Paste your code here..." required>{{ request.POST.code }}</textarea>
+                    </div>
+                    <button type="submit" class="review-btn">
+                        <span id="btn-text">🔍 Review with AI</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results -->
+            <div class="result-card">
+                <h3>🤖 AI Review</h3>
+                {% if sections %}
+                <div class="sections">
+                    {% if sections.score %}
+                    <div class="section-block score-block">
+                        <h4>📊 Code Score</h4>
+                        <div class="block-content">{{ sections.score|linebreaks }}</div>
+                    </div>
+                    {% endif %}
+                    {% if sections.errors %}
+                    <div class="section-block error-block">
+                        <h4>🐞 Errors & Bugs</h4>
+                        <div class="block-content">{{ sections.errors|linebreaks }}</div>
+                    </div>
+                    {% endif %}
+                    {% if sections.improvements %}
+                    <div class="section-block improve-block">
+                        <h4>🚀 Improvements</h4>
+                        <div class="block-content">{{ sections.improvements|linebreaks }}</div>
+                    </div>
+                    {% endif %}
+                    {% if sections.explanation %}
+                    <div class="section-block explain-block">
+                        <h4>📘 Line by Line</h4>
+                        <div class="block-content">{{ sections.explanation|linebreaks }}</div>
+                    </div>
+                    {% endif %}
+                    {% if sections.final_code %}
+                    <div class="section-block code-block">
+                        <h4>✅ Final Correct Code</h4>
+                        <pre><code class="language-python">{{ sections.final_code }}</code></pre>
+                    </div>
+                    {% endif %}
+                </div>
+                {% else %}
+                <div class="placeholder">
+                    <div class="placeholder-icon">🔍</div>
+                    <h4>No review yet</h4>
+                    <p>Paste your code on the left and click Review with AI</p>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

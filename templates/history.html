@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}DevLens | History{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/history.css' %}">
+{% endblock %}
+{% block content %}
+<div class="history-wrapper">
+
+    <aside class="dash-sidebar">
+        <p class="sidebar-title">Menu</p>
+        <a href="{% url 'home' %}" class="sidebar-link">🏠 Home</a>
+        <a href="{% url 'dashboard' %}" class="sidebar-link">🔍 Dashboard</a>
+        <a href="{% url 'history' %}" class="sidebar-link active">📜 History</a>
+        <a href="{% url 'chatbot' %}" class="sidebar-link">🤖 AI Chatbot</a>
+        <div class="sidebar-divider"></div>
+        <p class="sidebar-title">Account</p>
+        <a href="{% url 'profile' %}" class="sidebar-link">👤 Profile</a>
+        <a href="{% url 'logout' %}" class="sidebar-link logout">🚪 Logout</a>
+    </aside>
+
+    <div class="history-main">
+        <div class="history-header">
+            <h1>📜 Review History</h1>
+            <p>All your past AI code reviews</p>
+        </div>
+
+        {% if reviews %}
+        <div class="reviews-list">
+            {% for review in reviews %}
+            <div class="review-item">
+                <div class="review-top">
+                    <span class="lang-badge">{{ review.language }}</span>
+                    <span class="review-date">{{ review.created_at|date:"M d, Y H:i" }}</span>
+                </div>
+                <pre class="review-code">{{ review.code|truncatechars:300 }}</pre>
+                <div class="review-result">
+                    <strong>AI Review:</strong>
+                    <p>{{ review.ai_result|truncatechars:200 }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-history">
+            <div class="empty-icon">📭</div>
+            <h3>No reviews yet</h3>
+            <p>Go to the dashboard and review your first code!</p>
+            <a href="{% url 'dashboard' %}" class="btn btn-primary">Go to Dashboard</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

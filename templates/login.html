@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}DevLens | Login{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+
+    <!-- Left Side -->
+    <div class="auth-left">
+        <div class="auth-brand">
+            <h1>&lt;/&gt; DevLens</h1>
+            <p>AI-Powered Code Reviews for Modern Developers</p>
+        </div>
+        <div class="auth-features">
+            <div class="auth-feature">
+                <span>🐞</span>
+                <div>
+                    <h4>Bug Detection</h4>
+                    <p>Find errors instantly with AI</p>
+                </div>
+            </div>
+            <div class="auth-feature">
+                <span>🚀</span>
+                <div>
+                    <h4>Performance Tips</h4>
+                    <p>Write faster, cleaner code</p>
+                </div>
+            </div>
+            <div class="auth-feature">
+                <span>🤖</span>
+                <div>
+                    <h4>AI Chatbot</h4>
+                    <p>Ask any coding question</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Side -->
+    <div class="auth-right">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2>Welcome Back 👋</h2>
+                <p>Login to continue to DevLens</p>
+            </div>
+
+            {% if error %}
+            <div class="auth-error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" name="username" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="auth-btn">Login →</button>
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="{% url 'register' %}">Sign up free</a>
+            </p>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

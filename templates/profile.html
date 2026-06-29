@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}DevLens | Profile{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
+{% block content %}
+<div class="profile-wrapper">
+
+    <aside class="dash-sidebar">
+        <p class="sidebar-title">Menu</p>
+        <a href="{% url 'home' %}" class="sidebar-link">🏠 Home</a>
+        <a href="{% url 'dashboard' %}" class="sidebar-link">🔍 Dashboard</a>
+        <a href="{% url 'history' %}" class="sidebar-link">📜 History</a>
+        <a href="{% url 'chatbot' %}" class="sidebar-link">🤖 AI Chatbot</a>
+        <div class="sidebar-divider"></div>
+        <p class="sidebar-title">Account</p>
+        <a href="{% url 'profile' %}" class="sidebar-link active">👤 Profile</a>
+        <a href="{% url 'logout' %}" class="sidebar-link logout">🚪 Logout</a>
+    </aside>
+
+    <div class="profile-main">
+
+        <!-- Profile Header -->
+        <div class="profile-header-card">
+            <div class="profile-avatar">
+                {{ request.user.first_name|first|upper }}{{ request.user.last_name|first|upper }}
+            </div>
+            <div class="profile-info">
+                <h2>{{ request.user.get_full_name|default:request.user.username }}</h2>
+                <p>@{{ request.user.username }}</p>
+                <span class="profile-email">{{ request.user.email }}</span>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="profile-stats">
+            <div class="stat-card">
+                <h3>{{ total_reviews }}</h3>
+                <p>Total Reviews</p>
+            </div>
+            <div class="stat-card">
+                <h3>{{ top_language }}</h3>
+                <p>Top Language</p>
+            </div>
+            <div class="stat-card">
+                <h3>{{ request.user.date_joined|date:"M Y" }}</h3>
+                <p>Member Since</p>
+            </div>
+        </div>
+
+        <!-- Language Breakdown -->
+        {% if lang_count %}
+        <div class="lang-breakdown">
+            <h3>Languages Used</h3>
+            <div class="lang-list">
+                {% for lang, count in lang_count.items %}
+                <div class="lang-item">
+                    <span class="lang-name">{{ lang }}</span>
+                    <span class="lang-count">{{ count }} reviews</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Recent Reviews -->
+        {% if recent_reviews %}
+        <div class="recent-reviews">
+            <h3>Recent Reviews</h3>
+            {% for review in recent_reviews %}
+            <div class="recent-item">
+                <span class="lang-badge">{{ review.language }}</span>
+                <span class="recent-date">{{ review.created_at|date:"M d, Y" }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}
